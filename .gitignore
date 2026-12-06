@@ -1,0 +1,10 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+# macOS
+.DS_Store
+# Full DfE download (76 MB). Re-create it, and the small trimmed file, with:  python -m home.fetch_ks4
+data/raw/ks4.csv
+# Ofsted file not used by the pipeline
+data/raw/Management_information_-_state-funded_schools_-_all_inspections_*.csv

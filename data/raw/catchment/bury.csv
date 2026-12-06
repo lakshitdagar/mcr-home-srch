@@ -1,0 +1,15 @@
+borough,urn,school,entry_year,distance_value,distance_unit,criterion,not_distance_based,source_url,note
+Bury,152262,The Derby High School,2026,1.420,miles,"category 3 (other children), straight line",FALSE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,
+Bury,105354,The Elton High School,2026,0.871,miles,"category 3 (other children), straight line",FALSE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,
+Bury,146970,Hazel Wood High School,2026,,,category 3,FALSE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,Published as ALL offered in category 3; no distance cut-off
+Bury,151969,Parrenthorn High School,2026,1.803,miles,"category 3 (other children), straight line",FALSE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,
+Bury,151027,Philips High School,2026,4.384,miles,"category 3 (other children), straight line",FALSE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,
+Bury,147883,The Heys School,2026,,,category 3,FALSE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,Published as ALL offered; not oversubscribed
+Bury,146529,Tottington High School,2026,,,category 3,FALSE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,Published as ALL offered; not oversubscribed
+Bury,143848,Unsworth Academy,2026,8.632,miles,"category 3 (other children), straight line",FALSE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,
+Bury,148097,Woodhey High School,2026,1.909,miles,"category 3 (other children), straight line",FALSE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,
+Bury,148050,"St Monica's RC High School, a Voluntary Academy",2026,,,all categories,TRUE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,All categories offered; faith criteria; no distance published
+Bury,148049,"St Gabriel's RC High School, a Voluntary Academy",2026,,,all categories,TRUE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,All categories offered; faith criteria; no distance published
+Bury,148866,Bury Church of England High School,2026,,,all categories,TRUE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,All categories offered; faith criteria; no distance published
+Bury,150715,Star Radcliffe Academy,2026,2.535,miles,last category offered: distance,FALSE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,Listed as 'Star Academy' in council sheet; offered to 2.535 miles; 11 unable to offer
+Bury,134195,Manchester Mesivta School,2026,,,all categories,TRUE,https://www.bury.gov.uk/asset-library/oversubscription-criteria-for-september-2026.pdf,All categories offered; faith school; no distance published

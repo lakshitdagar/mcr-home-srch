@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the GM School Metrics Work</title>
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--ink:#1d2330;--mute:#6a7283;--line:#dcdfe6;--acc:#3b6fd4;--good:#2a9d6f;--bad:#d1495b;--warn:#e0a030;--neu:#9aa3b5;--soft:#eef1f8}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1d222b;--ink:#e8ebf2;--mute:#9aa3b5;--line:#2e3542;--acc:#7da2f2;--good:#4cc795;--bad:#ef6f7f;--warn:#f0b948;--neu:#6a7283;--soft:#252b37}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+header{padding:48px 0 12px}h1{font-size:30px;margin:0 0 6px}header p{color:var(--mute);margin:0}
+nav{align-items:center;position:sticky;top:0;background:var(--bg);padding:10px 0;display:flex;gap:8px;z-index:5;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+nav .sub{display:contents}nav .sub[hidden]{display:none}nav a.on{background:var(--acc);color:#fff;border-color:var(--acc)}nav a:hover{border-color:var(--acc)}
+.lvl{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-top:44px}
+h2{margin:2px 0 14px;font-size:24px}h3{margin:22px 0 8px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.k{font-size:30px;font-weight:700;line-height:1}.k small{font-size:13px;font-weight:400;color:var(--mute);display:block;margin-top:6px}
+p,li{margin:6px 0}.mute{color:var(--mute);font-size:14px}
+svg{width:100%;height:auto;display:block}
+.tk{font-size:11px;fill:var(--mute)}.ax{stroke:var(--line);stroke-width:1.2}
+.n{fill:var(--acc);opacity:.55}.g{fill:var(--warn);stroke:var(--ink);stroke-width:.8}.med{stroke:var(--mute);stroke-dasharray:4 3}
+.ci{stroke-width:1.2}.up{stroke:var(--good);fill:var(--good);background:var(--good)}.dn{stroke:var(--bad);fill:var(--bad)}.mid{stroke:var(--neu);fill:var(--neu)}
+.pt.mid,.ci.mid{opacity:.7}.b.up{fill:var(--good)}.b.dn{fill:var(--bad)}.b.mid2{fill:var(--warn)}.bl{font-size:12px;font-weight:700;fill:#fff}.b{stroke:var(--card);stroke-width:2}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;font-weight:600}
+.p-good{background:color-mix(in srgb,var(--good) 22%,transparent);color:var(--good)}.p-warn{background:color-mix(in srgb,var(--warn) 25%,transparent);color:var(--warn)}.p-bad{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;padding:13px 0;font-weight:600}summary::marker{color:var(--acc)}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.flow text{font-size:13px;fill:var(--ink)}.flow .box{fill:var(--soft);stroke:var(--line)}.flow .acc{fill:var(--acc);stroke:none}.flow .accT{fill:#fff;font-weight:700}.flow .arr{stroke:var(--mute);stroke-width:1.6;fill:none;marker-end:url(#ah)}
+.warn{border-left:4px solid var(--warn)}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:13px}
+.sw{display:inline-block;height:12px;width:160px;border-radius:6px;background:linear-gradient(90deg,#e64646,#bfa03c,#3cc850);vertical-align:middle}
+</style></head><body><div class="wrap">
+<header><h1>How the school metrics are built</h1><p>Greater Manchester secondary schools · three zoom levels: big picture → how → fine print</p></header>
+<nav id="tabs"><a href="#method" data-tab="method" class="on">Methodology</a><a href="#fields" data-tab="fields">Fields &amp; glossary</a>
+<span class="sub" data-for="method"><a href="#l1">1 · Big picture</a><a href="#l2">2 · Data → Metrics → Visuals</a><a href="#l3">3 · Fine print</a></span>
+<span class="sub" data-for="fields" hidden><a href="#g1">Terms</a><a href="#g2">Years</a><a href="#g3">Fields</a><a href="#g4">Use</a></span></nav>
+
+<section id="tab-method">
+<!-- ============ LEVEL 1 ============ -->
+<div class="lvl" id="l1">Level 1 · Big picture</div>
+<h2>Official data in, one school table out, then explored on a map</h2>
+<div class="card"><svg class="flow" viewBox="0 0 760 250" role="img" aria-label="Pipeline">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
+<rect class="box" x="0" y="10" width="190" height="52" rx="10"/><text x="14" y="32" font-weight="700">DfE GCSE results</text><text x="14" y="50" class="tk">3 years · every school</text>
+<rect class="box" x="0" y="82" width="190" height="52" rx="10"/><text x="14" y="104" font-weight="700">Ofsted inspections</text><text x="14" y="122" class="tk">+ faith, admissions, trust</text>
+<rect class="box" x="0" y="154" width="190" height="52" rx="10"/><text x="14" y="176" font-weight="700">Postcodes → map points</text><text x="14" y="194" class="tk">postcodes.io + ONS borders</text>
+<path class="arr" d="M192 36 C230 36 230 108 262 108"/><path class="arr" d="M192 108 L262 108"/><path class="arr" d="M192 180 C230 180 230 108 262 108"/>
+<rect class="acc" x="264" y="68" width="200" height="82" rx="12"/><text class="accT" x="364" y="100" text-anchor="middle">Join by school ID (URN)</text><text class="accT" x="364" y="122" text-anchor="middle" font-weight="400">{{N_SEC}} GM secondary schools</text><text class="accT" x="364" y="140" text-anchor="middle" font-weight="400" font-size="11">one row each</text>
+<path class="arr" d="M466 108 L520 108"/>
+<rect class="box" x="522" y="10" width="238" height="52" rx="10"/><text x="536" y="32" font-weight="700">Map</text><text x="536" y="50" class="tk">colour, size, borders, filters</text>
+<rect class="box" x="522" y="82" width="238" height="52" rx="10"/><text x="536" y="104" font-weight="700">Table (+ CSV / Excel)</text><text x="536" y="122" class="tk">sort, pick columns</text>
+<rect class="box" x="522" y="154" width="238" height="52" rx="10"/><text x="536" y="176" font-weight="700">Borough comparison</text><text x="536" y="194" class="tk">spread per borough</text>
+<path class="arr" d="M522 108 L522 108"/></svg></div>
+<div class="grid">
+<div class="card"><div class="k">{{N_GM_ALL}}<small>GM state schools in Ofsted data (all phases)</small></div></div>
+<div class="card"><div class="k">{{N_SEC}}<small>secondary schools → {{N_A8}} have 2025/26 GCSE results</small></div></div>
+<div class="card"><div class="k">3<small>measures shown side by side, never blended into one score</small></div></div></div>
+<div class="card warn"><b>Design rule:</b> show each measure separately (attainment, progress, Ofsted) so you can weigh them yourself. A single combined score would hide trade-offs.</div>
+
+<!-- ============ LEVEL 2 ============ -->
+<div class="lvl" id="l2">Level 2 · Data → Metrics → Visuals</div>
+<h2>A · Data: where it comes from</h2>
+<div class="card"><table><tr><th>Source</th><th>Gives us</th><th>Joined on</th></tr>
+<tr><td><b>DfE school performance tables</b><br><span class="mute">Explore Education Statistics API</span></td><td>GCSE Attainment 8, Progress 8, % grade 5+/7+ in English &amp; maths. 2023/24, 2024/25 (final), 2025/26 (provisional)</td><td>School URN</td></tr>
+<tr><td><b>Ofsted management information</b><br><span class="mute">your two CSVs (latest inspections)</span></td><td>Grades, categories of concern, school type, faith, admissions policy, trust, sixth form, deprivation band, postcode</td><td>School URN</td></tr>
+<tr><td><b>postcodes.io</b></td><td>Latitude/longitude, local area codes (LSOA, ward)</td><td>Postcode</td></tr>
+<tr><td><b>ONS boundaries</b></td><td>Borough outlines</td><td>Borough name</td></tr></table></div>
+<h3>How a school's row is assembled</h3>
+<div class="card"><svg class="flow" viewBox="0 0 760 120">
+<rect class="box" x="0" y="10" width="170" height="40" rx="8"/><text x="12" y="35">Ofsted file: 21.9k schools</text>
+<path class="arr" d="M172 30 L212 30"/><rect class="box" x="214" y="10" width="170" height="40" rx="8"/><text x="226" y="35">keep 10 GM boroughs</text>
+<path class="arr" d="M386 30 L426 30"/><rect class="box" x="428" y="10" width="150" height="40" rx="8"/><text x="440" y="35">keep Secondary</text>
+<path class="arr" d="M580 30 L620 30"/><rect class="acc" x="622" y="10" width="138" height="40" rx="8"/><text class="accT" x="634" y="35">{{N_SEC}} schools</text>
+<rect class="box" x="214" y="70" width="364" height="40" rx="8"/><text x="226" y="95">DfE results: drop independent &amp; special schools</text>
+<path class="arr" d="M580 90 C610 90 690 90 691 52"/><text x="598" y="112" class="tk">attached by URN</text></svg></div>
+<div class="card warn"><b>Main limits of the data</b><ul>
+<li>2025/26 attainment is <b>provisional</b>.</li>
+<li>Progress 8 exists only for <b>2023/24</b> (a different pupil cohort).</li>
+<li>{{N_UNK}} schools have an <i>Unknown</i> admissions policy; only {{N_GRAM}} are flagged <i>Selective</i>.</li>
+<li>Postcode = school location, not its catchment area.</li></ul></div>
+
+<h2>B · Metrics: how each number is made</h2>
+<div class="grid">
+<div class="card"><span class="pill p-good">Attainment</span><h3>Attainment 8</h3><p>Average GCSE points per pupil across 8 subjects (DfE-calculated). GM range <b>{{N_LO}}–{{N_HI}}</b>, median <b>{{N_MED}}</b>.</p></div>
+<div class="card"><span class="pill p-good">Context</span><h3>National percentile</h3><p>Where the school sits among ~3,300 mainstream state schools in England. 100 = best, 50 = middle.</p></div>
+<div class="card"><span class="pill p-warn">Growth</span><h3>Progress 8</h3><p>Pupil results vs pupils with the same starting point nationally. 0 = average. Shown with a 95% confidence range.</p></div>
+<div class="card"><span class="pill p-warn">Equity</span><h3>Disadvantaged gap</h3><p>Attainment 8 for all pupils minus Attainment 8 for disadvantaged pupils. Smaller = more even.</p></div></div>
+<h3>Attainment 8, every GM secondary <span class="mute">(amber = selective/grammar)</span></h3>
+<div class="card">{{STRIP}}<div class="legend"><span><i style="background:var(--acc)"></i>School</span><span><i style="background:var(--warn)"></i>Grammar</span></div>
+<p class="mute">Grammar schools sit far to the right because they select pupils by ability; that is why the app has a grammar toggle.</p></div>
+<h3>Progress 8 with uncertainty, ranked <span class="mute">(2023/24)</span></h3>
+<div class="card">{{CATER}}<div class="legend"><span><i style="background:var(--good)"></i>Clearly above average ({{N_UP}})</span><span><i style="background:var(--neu)"></i>Can't tell from average ({{N_MID}})</span><span><i style="background:var(--bad)"></i>Clearly below ({{N_DN}})</span></div>
+<p class="mute">Each line is one school's 95% range. If it crosses 0, the data can't separate it from average.</p></div>
+
+<h3>Ofsted → one of three actions</h3>
+<div class="card">{{OBAR}}
+<svg class="flow" viewBox="0 0 760 150" style="margin-top:16px">
+<rect class="box" x="0" y="50" width="150" height="46" rx="8"/><text x="12" y="76">Latest Ofsted evidence</text>
+<path class="arr" d="M152 73 C190 73 190 24 228 24"/><path class="arr" d="M152 73 L228 73"/><path class="arr" d="M152 73 C190 73 190 124 228 124"/>
+<rect class="box" x="230" y="4" width="330" height="40" rx="8"/><text x="242" y="29">Concern category · unsafe · grade 4 · 'urgent'</text>
+<rect class="box" x="230" y="53" width="330" height="40" rx="8"/><text x="242" y="78">Grade 3 · 'needs attention' · no evidence</text>
+<rect class="box" x="230" y="104" width="330" height="40" rx="8"/><text x="242" y="129">Nothing material found</text>
+<path class="arr" d="M562 24 L610 24"/><path class="arr" d="M562 73 L610 73"/><path class="arr" d="M562 124 L610 124"/>
+<rect x="612" y="4" width="130" height="40" rx="8" fill="var(--bad)"/><text class="accT" x="677" y="29" text-anchor="middle">HOLD</text>
+<rect x="612" y="53" width="130" height="40" rx="8" fill="var(--warn)"/><text class="accT" x="677" y="78" text-anchor="middle">REVIEW</text>
+<rect x="612" y="104" width="130" height="40" rx="8" fill="var(--good)"/><text class="accT" x="677" y="129" text-anchor="middle">RETAIN</text></svg>
+<p class="mute">Worst signal wins. Where a school has a post-2025 'report card', that supersedes its older grade ({{N_NEWFW}} schools).</p></div>
+
+<h3>Catchment distance: how "how far can we live?" is estimated</h3>
+<div class="card">{{CATCH}}
+<div class="legend"><span><i style="background:var(--acc);opacity:.5"></i>each year's last distance offered (bigger = more recent)</span><span><i style="background:var(--warn);border-radius:2px"></i>typical (median) = bubble size</span></div>
+<p class="mute">Councils publish one number per school per year: the distance of the last child offered a place. It swings a lot (Fairfield went 1.4, 0.9, 0.7, then 5.9 miles), so we use the <b>median of up to four years</b> for the bubble and show the <b>smallest year</b> as the "safe" distance. Schools whose years differ by more than 3× carry a ⚠ in the hover card.</p>
+<p><b>{{N_CATCH}}</b> of {{N_SEC}} schools have a distance; <b>{{N_MULTI}}</b> have more than one year behind the estimate. Of the {{N_TOP}} schools above the national median for Attainment 8, <b>{{N_TOPC}}</b> have a distance. The rest are undersubscribed (everyone got in), or faith/grammar schools that don't admit mainly by distance.</p></div>
+<h2>C · Visuals: how it's drawn</h2>
+<div class="grid">
+<div class="card"><h3>Map</h3><p><b>Colour</b> = metric you choose<br><span class="sw"></span><br><span class="mute">low → high (5th–95th percentile, so outliers don't wash it out)</span></p><p><b>Size</b> = pupils on roll, or catchment distance (real miles on the ground)<br><b>Grey</b> = no data<br><b>Borders</b> = boroughs + GM outline</p></div>
+<div class="card"><h3>Filters</h3><p>Borough · Ofsted action · <b>grammar include / exclude / only</b> · admissions · faith · school type · sixth form · minimum Attainment 8 / Progress 8.</p><p class="mute">Filters apply to map, table and borough charts together.</p></div>
+<div class="card"><h3>Table &amp; boroughs</h3><p>Sortable table with CSV/Excel export. Borough tab: averages plus a box-plot of the spread, because averages hide wide ranges.</p></div></div>
+<div class="card"><h3>Add your own layers later</h3><p>Drop a CSV with <code>lat, lon, value</code> into <code>overlays/</code> → heatmap option on the map. Every school also carries LSOA and ward codes, so area data (crime, deprivation, prices) can be joined.</p></div>
+
+<!-- ============ LEVEL 3 ============ -->
+<div class="lvl" id="l3">Level 3 · Fine print</div>
+<h2>Exact definitions and approximations</h2>
+<details><summary>Percentile calculation</summary>
+<p>For each year, take every <b>mainstream state-funded</b> school in England with Attainment 8 &gt; 0 (≈3,300 in 2025/26). Excluded: independent, special, alternative provision and FE-college schools, so GM schools aren't flattered by comparison with schools serving very different pupils. Percentile = share of those schools with a score at or below this school's.</p></details>
+<details><summary>Why attainment and progress are kept apart</summary>
+<p>Attainment comes from 2025/26 (provisional) while progress is from 2023/24. They describe <b>different pupil cohorts</b>, so combining them into one number would be misleading. A school can be strong on one and weaker on the other, which is useful to see.</p></details>
+<details><summary>Ofsted rules in detail</summary>
+<table><tr><th>Action</th><th>Triggers</th></tr>
+<tr><td><span class="pill p-bad">HOLD</span></td><td>Any category of concern (special measures, serious weaknesses, RSI, notice to improve); safeguarding not met / not effective; old grade 4; new-framework 'Urgent improvement'.</td></tr>
+<tr><td><span class="pill p-warn">REVIEW</span></td><td>Old grade 3; new-framework 'Needs attention'; ungraded inspection with concerns; no graded evidence at all.</td></tr>
+<tr><td><span class="pill p-good">RETAIN</span></td><td>Everything else.</td></tr></table>
+<p class="mute">These rules are my interpretation, not an official Ofsted rating. The reason text beside each school says which rule fired. Some schools were inspected before converting, under their previous URN, so the evidence may describe the predecessor school.</p></details>
+<details><summary>Progress 8 confidence interval</summary>
+<p>DfE publishes the lower and upper 95% limits. Interpretation: if the range sits fully above 0 the school's pupils made more progress than similar pupils nationally; if it contains 0 the difference could be chance. Smaller schools have wider ranges.</p></details>
+<details><summary>Grammar / selective flag</summary>
+<p>Taken from the Ofsted file's <i>Admissions policy</i> field. Only schools marked <b>Selective</b> ({{N_GRAM}}) are treated as grammar. Schools with <i>Unknown</i> ({{N_UNK}}) are not flagged, so the toggle may miss a few.</p></details>
+<details><summary>Missing results</summary>
+<p>Some schools have no 2025/26 result: new free schools without a Year 11 yet, or schools whose ID changed on converting to an academy. They stay on the map in grey with their Ofsted data, and can be hidden with the sidebar checkbox.</p></details>
+<details><summary>Location accuracy</summary>
+<p>Points come from each school's postcode centre, accurate to roughly tens of metres. Admissions are not based on straight-line distance to the school, so these points don't show who can get in. The catchment / admissions step is still to be done.</p></details>
+<details><summary>Catchment figures: sources and exclusions</summary>
+<p>Every figure is read from a council's own published allocation table (PDFs or web pages, 2023–2026 entry), by research agents, not estimated. Methods differ by council: Stockport and Wigan use straight-line distance; Bury's is the furthest within the "other children" category; Salford's covers all applicants in categories 1 to N; Tameside's comes with a "last criteria" code. <b>Left out as not like-for-like:</b> Bury 2023 (catchment areas existed then), Rochdale 2023 (mixed methods, some negative "relative proximity" values), any relative-proximity figure, and Oldham Crompton House 2023. Oldham's tables state no unit; Oldham's own "how to apply" page says distances are measured to the nearest 0.001 mile, so they are treated as miles. Open question: Rivington and Blackrod's 2026 figure (4.05 miles in the PDF, 6.93 in Bolton's directory).</p></details>
+<details><summary>Rebuild it yourself</summary>
+<p><code>python -m home.build</code> regenerates the data. <code>python docs/build_explainer.py</code> regenerates this page with fresh numbers.</p></details>
+</section>
+<section id="tab-fields" hidden>
+<div class="lvl" id="g1">Quick answers</div>
+<h2>The terms, in plain English</h2>
+<div class="grid">
+<div class="card"><h3>DfE</h3><p><b>Department for Education</b>, the English government department. It publishes the official school register and all GCSE results used here.</p></div>
+<div class="card"><h3>Ofsted</h3><p>The government's school inspectorate. It visits state schools every few years and judges quality and safeguarding.</p></div>
+<div class="card"><h3>URN</h3><p>A school's unique reference number. The key that lets DfE and Ofsted data be matched. It changes if a school converts to an academy.</p></div>
+<div class="card"><h3>GCSE grades</h3><p>Graded 9 (highest) to 1. <b>Grade 4</b> = "standard pass", <b>grade 5</b> = "strong pass", <b>grade 7</b> ≈ the old A. Shown here as % of pupils with grade 5+/7+ in <i>both</i> English and maths.</p></div></div>
+
+<h3>Attainment 8: "how high are the grades?"</h3>
+<div class="card"><svg class="flow" viewBox="0 0 760 124" role="img" aria-label="Attainment 8 slots">
+<rect class="acc" x="0" y="8" width="150" height="40" rx="8"/><text class="accT" x="75" y="33" text-anchor="middle">English ×2</text>
+<rect class="acc" x="156" y="8" width="150" height="40" rx="8"/><text class="accT" x="231" y="33" text-anchor="middle">Maths ×2</text>
+<rect class="box" x="312" y="8" width="230" height="40" rx="8"/><text x="427" y="33" text-anchor="middle">3 × sciences / humanities / languages</text>
+<rect class="box" x="548" y="8" width="212" height="40" rx="8"/><text x="654" y="33" text-anchor="middle">3 × any other subject</text>
+<text x="0" y="78">Each slot scores the pupil's grade (9 down to 1). Add up the 10 slots, divide by 10, average across pupils.</text>
+<text x="0" y="98" class="tk">Scale 0–90. Mainstream England median 2025/26: {{N_NATMED}} · GM median: {{N_MED}}.</text><text x="0" y="114" class="tk">So 46 ≈ an average grade of about 4.6 across subjects.</text></svg></div>
+
+<div class="grid">
+<div class="card"><h3>Progress 8: "how much did pupils improve?"</h3><p>Compares pupils' results with other pupils who started secondary school with the <b>same primary-school test scores</b>. <b>0 = as expected</b>. +0.5 ≈ half a grade better per subject, −0.5 ≈ half a grade worse. Good for spotting schools that add value regardless of intake.</p></div>
+<div class="card"><h3>National percentile</h3><p>Rank position among ~3,300 mainstream England schools. <b>90 = better than 90% of them.</b> Easier to read than a raw score, and it adjusts automatically if scores drift up or down year to year.</p></div>
+<div class="card"><h3>"Provisional"</h3><p>The first, early release of the year's results (published autumn 2026 for the pupils who sat GCSEs in summer 2026). DfE usually revises these after schools query them, so small changes are normal. Earlier years are <b>final</b>.</p></div>
+<div class="card"><h3>Disadvantaged pupils</h3><p>DfE's group: pupils who have been eligible for free school meals in the last 6 years, are looked after by a council, or were adopted from care. The "gap" compares their Attainment 8 with the school's overall score.</p></div>
+<div class="card"><h3>Last distance offered</h3><p>When a school has more applicants than places, councils rank applicants (looked-after children, siblings, faith, then usually distance). The <b>last distance offered</b> is how far away the final child offered a place lived. A rough guide to how near you'd need to live, not a guarantee.</p></div>
+<div class="card"><h3>Selective / grammar</h3><p>Schools that admit by an entrance test. Their results mostly reflect who gets in, so compare them with each other, not with comprehensives.</p></div>
+<div class="card"><h3>Deprivation band (IDACI)</h3><p>The Income Deprivation Affecting Children Index, grouped in fifths. <b>5 = most deprived fifth</b>, 1 = least. Context only, not a quality measure: a high-progress school in a deprived area is impressive.</p></div>
+<div class="card"><h3>Trust (MAT)</h3><p>Multi-academy trust: the charity that runs a group of academies. Useful if you want to judge a trust's track record rather than one school.</p></div>
+<div class="card"><h3>Ward / LSOA</h3><p>Small official neighbourhood areas (LSOA ≈ 1,500 people). Stored per school so area datasets (crime, house prices) can be joined later.</p></div></div>
+
+<div class="lvl" id="g2">Which year is which</div>
+<h2>What comes from when</h2>
+<div class="card"><table>
+<tr><th>Data</th><th>2023/24</th><th>2024/25</th><th>2025/26</th><th>Source</th></tr>
+<tr><td>Attainment 8, % grade 5+/7+</td><td><span class="pill p-good">final</span></td><td><span class="pill p-good">final</span></td><td><span class="pill p-warn">provisional</span></td><td>DfE</td></tr>
+<tr><td>Progress 8</td><td><span class="pill p-good">final</span></td><td>—</td><td>—</td><td>DfE</td></tr>
+<tr><td>Disadvantaged gap</td><td>—</td><td>—</td><td><span class="pill p-warn">provisional</span></td><td>DfE</td></tr>
+<tr><td>Inspection grades</td><td colspan="3">Latest inspection per school, as at 30 Sep 2026 (dates in chart below)</td><td>Ofsted</td></tr>
+<tr><td>Trust, faith, admissions, size, sixth form</td><td colspan="3">Current snapshot, Sep 2026</td><td>Ofsted file (from DfE register)</td></tr></table>
+<p class="mute">Each "year" means pupils who sat GCSEs that summer, so 2025/26 describes the Year 11 class that left in summer 2026.</p></div>
+<h3>How old are the inspections? <span class="mute">(year of each school's latest inspection, {{N_INSPN}} schools with a date)</span></h3>
+<div class="card">{{INSP}}<p class="mute">Older inspections say less about the school today. 2025+ ones use the new report-card system; earlier ones use the old Outstanding/Good/RI/Inadequate grades.</p></div>
+<div class="card warn"><b>Why attainment and progress can't be merged:</b> they are different years and different pupils. A school with high 2025/26 attainment and a middling 2023/24 progress score is two separate facts, not a contradiction.</div>
+
+<div class="lvl" id="g3">Field dictionary</div>
+<h2>What each field means and how to use it</h2>
+<h3>From DfE (GCSE results)</h3>
+<div class="card"><table><tr><th>Field</th><th>Meaning</th><th>Use it for</th><th>Watch out</th></tr>
+<tr><td>Attainment 8</td><td>Avg points per pupil, 0–90</td><td>Overall exam results</td><td>Reflects intake; unfair to compare grammar with non-selective</td></tr>
+<tr><td>% grade 5+ / 7+ Eng &amp; Maths</td><td>Share of pupils with a strong pass / high grade in both</td><td>Easy-to-grasp measure of core subjects</td><td>7+ is mostly a grammar/high-intake story</td></tr>
+<tr><td>Progress 8 (+ range)</td><td>Value added vs similar pupils</td><td>Finding schools that lift pupils</td><td>Only 2023/24; wide range for small schools</td></tr>
+<tr><td>Cohort size</td><td>Pupils at end of Year 11</td><td>Judging how reliable a score is</td><td>Small cohorts swing a lot year to year</td></tr>
+<tr><td>Disadvantaged A8 / gap</td><td>Results of disadvantaged pupils; difference from all pupils</td><td>Whether a school works for every pupil</td><td>Small groups are noisy; provisional</td></tr></table></div>
+<h3>From Ofsted file (inspections + school register)</h3>
+<div class="card"><table><tr><th>Field</th><th>Meaning</th><th>Use it for</th><th>Watch out</th></tr>
+<tr><td>Old grade (1–4)</td><td>Outstanding, Good, Requires improvement, Inadequate</td><td>Quality signal for older inspections</td><td>Can be several years old; some are of a predecessor school</td></tr>
+<tr><td>New framework areas</td><td>Per-area labels: Exceptional → Strong → Expected → Needs attention → Urgent improvement; safeguarding Met / Not met</td><td>More detailed picture</td><td>Few schools inspected yet ({{N_NEWFW}} of {{N_SEC}})</td></tr>
+<tr><td>Category of concern</td><td>Serious statutory status (e.g. special measures)</td><td>Hard red flag</td><td>Rare but important</td></tr>
+<tr><td>Ungraded inspection outcome</td><td>Short check-in visit result ("remains Good")</td><td>Confirms older grade still holds</td><td>"Concerns" outcomes mean a full inspection is coming</td></tr>
+<tr><td>Admissions policy</td><td>Selective / non-selective</td><td>Can your child realistically get in?</td><td>{{N_UNK}} schools marked Unknown</td></tr>
+<tr><td>Faith &amp; religious character</td><td>Designated faith, if any</td><td>Faith schools may prioritise faith-based applicants</td><td>Policies differ; check each school's oversubscription rules</td></tr>
+<tr><td>Trust, school type</td><td>Who runs it (academy, community, VA…)</td><td>Governance / track record</td><td>—</td></tr>
+<tr><td>Pupils on roll, sixth form</td><td>Size; whether it has a sixth form</td><td>Feel and continuity to 18</td><td>Large schools hide variation</td></tr>
+<tr><td>IDACI band</td><td>Neighbourhood deprivation, 5 = most deprived</td><td>Context for results</td><td>Not a quality measure</td></tr>
+<tr><td>Postcode</td><td>Converted to map position</td><td>Mapping, area joins</td><td>Not a catchment area</td></tr></table></div>
+<h3>Made by this tool</h3>
+<div class="card"><table><tr><th>Field</th><th>How it's made</th></tr>
+<tr><td>Ofsted action (RETAIN / REVIEW / HOLD)</td><td>Worst signal across the Ofsted fields above, simplified to three values</td></tr>
+<tr><td>National A8 percentile</td><td>Rank among mainstream state schools in England, same year</td></tr>
+<tr><td>GM rank</td><td>Position among GM secondaries with 2025/26 Attainment 8</td></tr>
+<tr><td>A8 change 2023/24 → 2025/26</td><td>Difference in Attainment 8 between the two years (trend direction, not a verdict)</td></tr>
+<tr><td>Disadvantaged gap</td><td>All-pupil A8 minus disadvantaged-pupil A8</td></tr></table></div>
+
+<div class="lvl" id="g4">Which field answers which question</div>
+<h2>Using the numbers well</h2>
+<div class="card"><table><tr><th>If you want to know…</th><th>Look at</th></tr>
+<tr><td>Do pupils get good grades?</td><td>Attainment 8, % 5+ E&amp;M, national percentile</td></tr>
+<tr><td>Does the school add value?</td><td>Progress 8 (check the range excludes 0)</td></tr>
+<tr><td>Is it improving or sliding?</td><td>A8 across 3 years, A8 change</td></tr>
+<tr><td>Is it good for all children?</td><td>Disadvantaged gap, Progress 8</td></tr>
+<tr><td>Any red flags?</td><td>Ofsted action, reason, inspection date</td></tr>
+<tr><td>Could we get in?</td><td>Admissions, faith, size (then check the school's own admissions policy)</td></tr>
+<tr><td>What is it like?</td><td>Pupils on roll, sixth form, trust, deprivation band</td></tr></table></div>
+</section>
+
+<script>
+const tabs=[...document.querySelectorAll('#tabs [data-tab]')];
+function show(tab){document.getElementById('tab-method').hidden=tab!=='method';document.getElementById('tab-fields').hidden=tab!=='fields';
+ tabs.forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
+ document.querySelectorAll('#tabs .sub').forEach(s=>s.hidden=s.dataset.for!==tab);}
+tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.tab);window.scrollTo(0,0);try{history.replaceState(null,'','#'+a.dataset.tab)}catch(_){}}));
+document.querySelectorAll('#tabs .sub a').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'})}}));
+const h=(location.hash||'#method').slice(1);show(h.startsWith('g')||h==='fields'?'fields':'method');
+</script>
+</div></body></html>
